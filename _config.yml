@@ -1,9 +1,15 @@
 profil:
   ad: Musa Uç
   meslek: Elektrik Mühendisi · İşletme Yöneticisi
-  sehir: Alaşehir-Manisa
+  sehir: Alaşehir, Manisa
   tanitim: >-
     Elektrik mühendisiyim. Alaşehir Killik Mahallesi'nde kendi işletmem olan
     Belediye Kahvehanesi'ni yönetiyorum.
   foto: /foto.jpg
   facebook: https://www.facebook.com/musa.uc.9/
+  adres: Killik Mahallesi, Alaşehir/Manisa
+  bolumler:
+    - baslik: Eğitim ve deneyim
+      yazi: Elektrik mühendisi.
+    - baslik: İşletmem
+      yazi: Killik Belediye Kahvehanesi

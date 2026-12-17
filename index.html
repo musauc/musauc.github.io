@@ -19,51 +19,49 @@
    "image":{{ foto_url | jsonify }},"url":"https://musauc.github.io/"}}
   </script>
   <style>
-    :root { --a:#1d4ed8; --b:#38bdf8; --zemin:#eef2f7; --kart:#fff; --yazi:#1f2937; --soluk:#6b7280; }
-    .yesil { --a:#047857; --b:#34d399; --zemin:#ecf5f0; }
-    .mor { --a:#6d28d9; --b:#c084fc; --zemin:#f3eefb; }
-    .bordo { --a:#881337; --b:#e11d48; --zemin:#f8eef0; }
-    .koyu { --a:#334155; --b:#64748b; --zemin:#0f172a; --kart:#1e293b; --yazi:#f1f5f9; --soluk:#94a3b8; }
+    :root { --a:#1a5fa8; --zemin:#eef2f7; --kart:#fff; --yazi:#1f2937; --soluk:#6b7280; }
+    .yesil { --a:#047857; } .mor { --a:#6d28d9; } .bordo { --a:#881337; }
+    @media (prefers-color-scheme: dark) { :root { --zemin:#1a1a1a; --kart:#252525; --yazi:#f1f1f1; --soluk:#a3a3a3; } }
+    .koyu { --a:#334155; --zemin:#1a1a1a; --kart:#252525; --yazi:#f1f1f1; --soluk:#a3a3a3; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--zemin); color:var(--yazi); line-height:1.6; }
-    main { max-width:36rem; margin:0 auto; padding:0 1rem 2rem; }
-    .kapak { height:11rem; margin:0 -1rem; background:linear-gradient(135deg,var(--a),var(--b)) center/cover; }
-    .kart { background:var(--kart); border-radius:1rem; padding:1.25rem; margin-bottom:1rem; box-shadow:0 2px 10px #0001; }
-    .ust { text-align:center; margin-top:-3rem; }
-    .foto { width:10rem; height:10rem; margin-top:-6rem; border-radius:50%; object-fit:cover; border:5px solid var(--kart); }
-    h1 { margin:.5rem 0 0; } h2 { margin:0 0 .5rem; font-size:1.15rem; }
-    .soluk { color:var(--soluk); margin:.25rem 0; }
-    .dugme { display:block; margin:.5rem 0; padding:.75rem; border-radius:.75rem; text-align:center; text-decoration:none;
-             color:#fff; background:linear-gradient(135deg,var(--a),var(--b)); font-weight:600; }
-    .kart img.genis { width:100%; border-radius:.75rem; display:block; margin-top:.75rem; }
-    .galeri { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
-    .galeri img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:.75rem; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--zemin); color:var(--yazi); line-height:1.5; }
+    main { max-width:36rem; margin:0 auto; padding:.75rem .75rem 2rem; }
+    .kapak { height:11rem; border-radius:1rem; background:var(--a) center/cover; }
+    .ust { text-align:center; margin-bottom:1rem; }
+    .foto { width:8rem; height:8rem; margin-top:-4rem; border-radius:50%; object-fit:cover; border:4px solid var(--zemin); }
+    h1 { margin:.25rem 0 0; font-size:1.6rem; } h2 { margin:0 0 .25rem; font-size:1.1rem; }
+    .soluk { color:var(--soluk); margin:0; }
+    .dugmeler { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; margin-top:1rem; }
+    .dugme { min-width:9rem; padding:.7rem 1rem; border-radius:.75rem; text-decoration:none; color:#fff; background:var(--a); text-align:center; }
     a.dugme[href*="wa.me"], a.dugme[href*="whatsapp.com"] { background:#128c4a; }
     a.dugme[href*="instagram.com"] { background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
     a.dugme[href*="facebook.com"] { background:#1877f2; }
+    .kart { background:var(--kart); border-radius:1rem; padding:1rem 1.25rem; margin-bottom:.75rem; }
+    .kart p { margin:0; color:var(--soluk); }
+    .kart a:not(.dugme) { color:inherit; }
+    .kart img.genis { width:100%; border-radius:.75rem; display:block; margin-top:.75rem; }
+    .galeri { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.5rem; }
+    .galeri img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:.75rem; }
   </style>
 </head>
 <body class="{{ tema | escape }}">
 <main>
   <div class="kapak"{% if p.kapak and p.kapak != "" %} style="background-image:url('{{ p.kapak | escape }}')"{% endif %}></div>
 
-  <section class="kart ust">
+  <header class="ust">
     <img class="foto" src="{{ p.foto | escape }}" alt="{{ p.ad | escape }}">
     <h1>{{ p.ad | escape }}</h1>
-    <p class="soluk">{{ p.meslek | escape }}{% if p.sehir and p.sehir != "" %} · {{ p.sehir | escape }}{% endif %}</p>
-    <p>{{ p.tanitim | escape | newline_to_br }}</p>
-    {% if p.telefon and p.telefon != "" %}<a class="dugme" href="tel:{{ p.telefon | remove: " " | escape }}">Ara</a>{% endif %}
-    {% if p.whatsapp and p.whatsapp != "" %}<a class="dugme" href="https://wa.me/{{ p.whatsapp | remove: " " | remove: "+" | escape }}">WhatsApp</a>{% endif %}
-    {% if p.instagram and p.instagram != "" %}<a class="dugme" rel="me" href="{{ p.instagram | escape }}">Instagram</a>{% endif %}
-    {% if p.facebook and p.facebook != "" %}<a class="dugme" rel="me" href="{{ p.facebook | escape }}">Facebook</a>{% endif %}
-    {% for l in p.linkler %}{% if l.adres and l.adres != "" %}<a class="dugme" href="{{ l.adres | escape }}">{{ l.baslik | escape }}</a>{% endif %}{% endfor %}
-  </section>
+    <p class="soluk">{{ p.meslek | escape }}</p>
+    {% if p.sehir and p.sehir != "" %}<p class="soluk">{{ p.sehir | escape }}</p>{% endif %}
+    <div class="dugmeler">
+      {% if p.whatsapp and p.whatsapp != "" %}<a class="dugme" href="https://wa.me/{{ p.whatsapp | remove: " " | remove: "+" | escape }}">WhatsApp</a>{% endif %}
+      {% if p.instagram and p.instagram != "" %}<a class="dugme" rel="me" href="{{ p.instagram | escape }}">Instagram</a>{% endif %}
+      {% if p.facebook and p.facebook != "" %}<a class="dugme" rel="me" href="{{ p.facebook | escape }}">Facebook</a>{% endif %}
+      {% for l in p.linkler %}{% if l.adres and l.adres != "" %}<a class="dugme" href="{{ l.adres | escape }}">{{ l.baslik | escape }}</a>{% endif %}{% endfor %}
+    </div>
+  </header>
 
-  {% if p.soz and p.soz != "" %}<section class="kart" style="text-align:center"><p><em>{{ p.soz | escape | newline_to_br }}</em></p></section>{% endif %}
-
-  {% if p.adres and p.adres != "" %}<section class="kart"><h2>Adres</h2><p>{{ p.adres | escape | newline_to_br }}</p>
-    <a class="dugme" href="https://www.google.com/maps/search/?api=1&query={{ p.adres | url_encode }}">Haritada aç</a></section>{% endif %}
-  {% if p.saatler and p.saatler != "" %}<section class="kart"><h2>Çalışma saatleri</h2><p>{{ p.saatler | escape | newline_to_br }}</p></section>{% endif %}
+  {% if p.tanitim and p.tanitim != "" %}<section class="kart"><h2>Hakkımda</h2><p>{{ p.tanitim | escape | newline_to_br }}</p></section>{% endif %}
 
   {% for b in p.bolumler %}<section class="kart">
     <h2>{{ b.baslik | escape }}</h2>
@@ -74,6 +72,13 @@
   {% if p.galeri.size > 0 %}<section class="kart"><h2>Fotoğraflar</h2><div class="galeri">
     {% for g in p.galeri %}<img src="{{ g | escape }}" alt="{{ p.ad | escape }}" loading="lazy">{% endfor %}
   </div></section>{% endif %}
+
+  {% if p.adres and p.adres != "" %}<section class="kart"><h2>İletişim ve adres</h2>
+    <p>{{ p.adres | escape | newline_to_br }} · <a href="https://www.google.com/maps/search/?api=1&query={{ p.adres | url_encode }}">Haritada aç</a></p>
+    {% if p.saatler and p.saatler != "" %}<p>{{ p.saatler | escape | newline_to_br }}</p>{% endif %}
+    {% if p.telefon and p.telefon != "" %}<p><a href="tel:{{ p.telefon | remove: " " | escape }}">Ara</a></p>{% endif %}
+  </section>{% endif %}
+  {% if p.soz and p.soz != "" %}<section class="kart" style="text-align:center"><p><em>{{ p.soz | escape | newline_to_br }}</em></p></section>{% endif %}
 </main>
 </body>
 </html>
