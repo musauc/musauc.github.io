@@ -56,6 +56,8 @@
     {% for l in p.linkler %}{% if l.adres and l.adres != "" %}<a class="dugme" href="{{ l.adres | escape }}">{{ l.baslik | escape }}</a>{% endif %}{% endfor %}
   </section>
 
+  {% if p.soz and p.soz != "" %}<section class="kart" style="text-align:center"><h2>Günün sözü</h2><p><em>{{ p.soz | escape | newline_to_br }}</em></p></section>{% endif %}
+
   {% if p.adres and p.adres != "" %}<section class="kart"><h2>Adres</h2><p>{{ p.adres | escape | newline_to_br }}</p>
     <a class="dugme" href="https://www.google.com/maps/search/?api=1&query={{ p.adres | url_encode }}">Haritada aç</a></section>{% endif %}
   {% if p.saatler and p.saatler != "" %}<section class="kart"><h2>Çalışma saatleri</h2><p>{{ p.saatler | escape | newline_to_br }}</p></section>{% endif %}
