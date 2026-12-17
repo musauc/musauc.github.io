@@ -1,4 +1,4 @@
-media:
+heremedia:
   input: media
   output: /media
   categories: [image]
@@ -17,6 +17,7 @@ content:
           - { name: ad, label: Ad Soyad, type: string, required: true }
           - { name: meslek, label: Meslek, type: string }
           - { name: sehir, label: Şehir, type: string }
+          - { name: soz, label: Günün sözü, type: text }
           - { name: tanitim, label: Tanıtım yazısı, type: text }
           - { name: foto, label: Profil fotoğrafı, type: image }
           - { name: kapak, label: Kapak fotoğrafı (üstteki geniş resim), type: image }
