@@ -1,0 +1,23 @@
+media:
+  input: media
+  output: /media
+  categories: [image]
+  rename: safe
+
+content:
+  - name: profil
+    label: Profil
+    type: file
+    path: _config.yml
+    fields:
+      - name: profil
+        label: Bilgiler
+        type: object
+        fields:
+          - { name: ad, label: Ad Soyad, type: string, required: true }
+          - { name: meslek, label: Meslek, type: string }
+          - { name: sehir, label: Şehir, type: string }
+          - { name: tanitim, label: Tanıtım, type: text }
+          - { name: foto, label: Fotoğraf, type: image }
+          - { name: instagram, label: Instagram adresi (tam link), type: string }
+          - { name: facebook, label: Facebook adresi (tam link), type: string }

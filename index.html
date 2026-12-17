@@ -1,13 +1,17 @@
-here<!DOCTYPE html>
+---
+---
+{%- assign p = site.profil -%}
+{%- assign foto_url = p.foto | prepend: "https://musauc.github.io" -%}
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Musa Uç | Elektrik Mühendisi, Kahvehane İşletmecisi, Manisa</title>
-  <meta name="description" content="Musa Uç, elektrik mühendisi. Manisa'da kahvehane işletmecisi.">
+  <title>{{ p.ad | escape }} | {{ p.meslek | escape }}, {{ p.sehir | escape }}</title>
+  <meta name="description" content="{{ p.ad | escape }}. {{ p.tanitim | escape }}">
   <link rel="canonical" href="https://musauc.github.io/">
-  <meta property="og:title" content="Musa Uç">
-  <meta property="og:image" content="https://musauc.github.io/foto.jpg">
+  <meta property="og:title" content="{{ p.ad | escape }}">
+  <meta property="og:image" content="{{ foto_url }}">
 
   <script type="application/ld+json">
   {
@@ -15,10 +19,17 @@ here<!DOCTYPE html>
     "@type": "ProfilePage",
     "mainEntity": {
       "@type": "Person",
-      "name": "Musa Uç",
-      "description": "Elektrik mühendisi. Manisa'da kahvehane işletmecisi.",
-      "image": "https://musauc.github.io/foto.jpg",
+      "name": {{ p.ad | jsonify }},
+      "description": {{ p.tanitim | jsonify }},
+      "image": {{ foto_url | jsonify }},
       "url": "https://musauc.github.io/"
+      {%- if p.instagram != blank and p.facebook != blank -%}
+      , "sameAs": [{{ p.instagram | jsonify }}, {{ p.facebook | jsonify }}]
+      {%- elsif p.instagram != blank -%}
+      , "sameAs": [{{ p.instagram | jsonify }}]
+      {%- elsif p.facebook != blank -%}
+      , "sameAs": [{{ p.facebook | jsonify }}]
+      {%- endif %}
     }
   }
   </script>
@@ -31,8 +42,12 @@ here<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <img src="foto.jpg" alt="Musa Uç">
-  <h1>Musa Uç</h1>
-  <p>Elektrik mühendisi. Manisa'da kahvehane işletmecisi.</p>
+  <img src="{{ p.foto | escape }}" alt="{{ p.ad | escape }}">
+  <h1>{{ p.ad | escape }}</h1>
+  <p>{{ p.tanitim | escape }}</p>
+  <p>
+    {% if p.instagram != blank %}<a href="{{ p.instagram | escape }}" rel="me">Instagram</a>{% endif %}
+    {% if p.facebook != blank %}<a href="{{ p.facebook | escape }}" rel="me">Facebook</a>{% endif %}
+  </p>
 </body>
 </html>
