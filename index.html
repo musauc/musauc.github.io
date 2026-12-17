@@ -2,6 +2,8 @@
 ---
 {%- assign p = site.profil -%}
 {%- assign foto_url = p.foto | prepend: "https://musauc.github.io" -%}
+{%- assign ig = false -%}{%- if p.instagram and p.instagram != "" -%}{%- assign ig = true -%}{%- endif -%}
+{%- assign fb = false -%}{%- if p.facebook and p.facebook != "" -%}{%- assign fb = true -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -23,11 +25,11 @@
       "description": {{ p.tanitim | jsonify }},
       "image": {{ foto_url | jsonify }},
       "url": "https://musauc.github.io/"
-      {%- if p.instagram != blank and p.facebook != blank -%}
+      {%- if ig and fb -%}
       , "sameAs": [{{ p.instagram | jsonify }}, {{ p.facebook | jsonify }}]
-      {%- elsif p.instagram != blank -%}
+      {%- elsif ig -%}
       , "sameAs": [{{ p.instagram | jsonify }}]
-      {%- elsif p.facebook != blank -%}
+      {%- elsif fb -%}
       , "sameAs": [{{ p.facebook | jsonify }}]
       {%- endif %}
     }
@@ -46,8 +48,8 @@
   <h1>{{ p.ad | escape }}</h1>
   <p>{{ p.tanitim | escape }}</p>
   <p>
-    {% if p.instagram != blank %}<a href="{{ p.instagram | escape }}" rel="me">Instagram</a>{% endif %}
-    {% if p.facebook != blank %}<a href="{{ p.facebook | escape }}" rel="me">Facebook</a>{% endif %}
+    {% if ig %}<a href="{{ p.instagram | escape }}" rel="me">Instagram</a>{% endif %}
+    {% if fb %}<a href="{{ p.facebook | escape }}" rel="me">Facebook</a>{% endif %}
   </p>
 </body>
 </html>
