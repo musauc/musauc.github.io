@@ -24,7 +24,7 @@
     @media (prefers-color-scheme: dark) { :root { --zemin:#1a1a1a; --kart:#252525; --yazi:#f1f1f1; --soluk:#a3a3a3; } }
     .koyu { --a:#334155; --zemin:#1a1a1a; --kart:#252525; --yazi:#f1f1f1; --soluk:#a3a3a3; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--zemin); color:var(--yazi); line-height:1.5; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--zemin); color:var(--yazi); line-height:1.5; overflow-wrap:anywhere; }
     main { max-width:36rem; margin:0 auto; padding:.75rem .75rem 2rem; }
     .kapak { height:11rem; border-radius:1rem; background:var(--a) center/cover; }
     .ust { text-align:center; margin-bottom:1rem; }
@@ -74,7 +74,8 @@
   </div></section>{% endif %}
 
   {% if p.adres and p.adres != "" %}<section class="kart"><h2>İletişim ve adres</h2>
-    <p>{{ p.adres | escape | newline_to_br }} · <a href="https://www.google.com/maps/search/?api=1&query={{ p.adres | url_encode }}">Haritada aç</a></p>
+    {% if p.adres contains "http" %}<p><a class="dugme" style="display:block;margin-top:.5rem;color:#fff" href="{{ p.adres | strip | escape }}">Haritada aç</a></p>
+    {% else %}<p>{{ p.adres | escape | newline_to_br }} · <a href="https://www.google.com/maps/search/?api=1&query={{ p.adres | url_encode }}">Haritada aç</a></p>{% endif %}
     {% if p.saatler and p.saatler != "" %}<p>{{ p.saatler | escape | newline_to_br }}</p>{% endif %}
     {% if p.telefon and p.telefon != "" %}<p><a href="tel:{{ p.telefon | remove: " " | escape }}">Ara</a></p>{% endif %}
   </section>{% endif %}
