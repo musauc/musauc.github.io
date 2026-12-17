@@ -6,7 +6,7 @@ media:
 
 content:
   - name: profil
-    label: Profil
+    label: Sayfam
     type: file
     path: _config.yml
     fields:
@@ -17,7 +17,38 @@ content:
           - { name: ad, label: Ad Soyad, type: string, required: true }
           - { name: meslek, label: Meslek, type: string }
           - { name: sehir, label: Şehir, type: string }
-          - { name: tanitim, label: Tanıtım, type: text }
-          - { name: foto, label: Fotoğraf, type: image }
-          - { name: instagram, label: Instagram adresi (tam link), type: string }
-          - { name: facebook, label: Facebook adresi (tam link), type: string }
+          - { name: tanitim, label: Tanıtım yazısı, type: text }
+          - { name: foto, label: Profil fotoğrafı, type: image }
+          - { name: kapak, label: Kapak fotoğrafı (üstteki geniş resim), type: image }
+          - name: tema
+            label: Renk
+            type: select
+            options:
+              values:
+                - { value: mavi, label: Mavi }
+                - { value: yesil, label: Yeşil }
+                - { value: mor, label: Mor }
+                - { value: bordo, label: Bordo }
+                - { value: koyu, label: Koyu }
+          - { name: telefon, label: Telefon, type: string }
+          - { name: whatsapp, label: "WhatsApp (90 ile başlayan numara)", type: string }
+          - { name: instagram, label: Instagram adresi, type: string }
+          - { name: facebook, label: Facebook adresi, type: string }
+          - { name: adres, label: Adres, type: text }
+          - { name: saatler, label: Çalışma saatleri, type: text }
+          - name: linkler
+            label: Link düğmeleri
+            type: object
+            list: true
+            fields:
+              - { name: baslik, label: Düğme yazısı, type: string }
+              - { name: adres, label: Adres (https ile), type: string }
+          - name: bolumler
+            label: Bölümler
+            type: object
+            list: true
+            fields:
+              - { name: baslik, label: Başlık, type: string }
+              - { name: yazi, label: Yazı, type: text }
+              - { name: foto, label: Fotoğraf, type: image }
+          - { name: galeri, label: Fotoğraf galerisi, type: image, list: true }
